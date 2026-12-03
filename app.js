@@ -149,6 +149,16 @@
     );
   }
 
+  function normalizeGalleryItem(item, title, index) {
+    if (typeof item === "string") {
+      return { src: item, alt: `${title} — скриншот ${index + 1}` };
+    }
+    return {
+      src: item.src,
+      alt: item.alt || `${title} — скриншот ${index + 1}`,
+    };
+  }
+
   function createScreenshot(path, alt) {
     const image = document.createElement("img");
     image.decoding = "sync";
@@ -312,18 +322,15 @@
         display.append(label, description);
         return;
       }
-      display.className = "gallery-grid";
-      paths.forEach((path, index) => {
+      display.className = group.mobile
+        ? "gallery-grid gallery-grid-mobile"
+        : "gallery-grid";
+      paths.forEach((item, index) => {
+        const { src, alt } = normalizeGalleryItem(item, title, index);
         const button = document.createElement("button");
         button.className = `gallery-thumb${group.mobile ? " mobile" : ""}`;
-        button.setAttribute(
-          "aria-label",
-          `Увеличить скриншот ${index + 1} — ${title}`,
-        );
-        const image = document.createElement("img");
-        image.src = path;
-        image.alt = `${title} — скриншот ${index + 1}`;
-        image.loading = "lazy";
+        button.setAttribute("aria-label", `Увеличить: ${alt}`);
+        const image = createScreenshot(src, alt);
         button.append(image);
         button.addEventListener("click", () =>
           openLightbox(paths, index, title),
@@ -430,9 +437,10 @@
 
   function updateLightbox() {
     const { paths, index, title } = lightbox;
+    const { src, alt } = normalizeGalleryItem(paths[index], title, index);
     const image = createScreenshot(
-      paths[index],
-      `${title} — скриншот ${index + 1} из ${paths.length}`,
+      src,
+      `${alt} (${index + 1} из ${paths.length})`,
     );
     image.id = "lightbox-image";
     $("#lightbox-image").replaceWith(image);

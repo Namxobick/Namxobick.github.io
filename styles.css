@@ -1323,6 +1323,9 @@ body.modal-open {
   gap: 10px;
   margin-top: 17px;
 }
+.gallery-grid-mobile {
+  grid-template-columns: repeat(4, 1fr);
+}
 .gallery-thumb {
   position: relative;
   padding: 12px;
@@ -1349,7 +1352,8 @@ body.modal-open {
   padding-inline: 4px;
 }
 .gallery-thumb.mobile {
-  aspect-ratio: 0.65;
+  aspect-ratio: 9 / 16;
+  padding: 0;
 }
 .image-dialog {
   width: min(1150px, calc(100% - 30px));
